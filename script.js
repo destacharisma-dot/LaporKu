@@ -115,28 +115,43 @@ document.addEventListener('click', e => {
   if ((x = t.closest('[data-toast]'))) return toast(x.dataset.toast);
 });
 
-/* ---------- Login & Daftar ---------- */
+/* ---------- Login, Daftar & Kode Verifikasi ---------- */
+let pending = null;   // data sementara sebelum kode dibenarkan
+let kode = '';
+const emailOk = v => /^\S+@\S+\.\S+$/.test(v);
+
+function kirimKode(p){
+  pending = p;
+  kode = String(Math.floor(100000 + Math.random() * 900000)); // 6 digit acak
+  $('#v-mail').textContent = p.email;
+  $('#v-sim').textContent = 'Mode simulasi (tanpa server email): kode kamu ' + kode;
+  $('#v-code').value = ''; $('#v-err').textContent = '';
+  go('verify');
+  $('#v-code').focus();
+}
+
 $('#btn-login').addEventListener('click', () => {
-  const email = $('#l-email').value.trim(), pass = $('#l-pass').value;
-  if (!/^\S+@\S+\.\S+$/.test(email)) return ($('#l-err').textContent = 'Masukkan email yang valid, contoh: nama@email.com');
-  if (!pass) return ($('#l-err').textContent = 'Kata sandi belum diisi.');
+  const email = $('#l-email').value.trim();
+  if (!emailOk(email)) return ($('#l-err').textContent = 'Masukkan email yang valid, contoh: nama@email.com');
   $('#l-err').textContent = '';
-  user.email = email;
-  if (user.name === 'User') user.name = email.split('@')[0];
+  kirimKode({name: email.split('@')[0], email});
+});
+
+$('#btn-register').addEventListener('click', () => {
+  const name = $('#r-name').value.trim(), email = $('#r-email').value.trim();
+  if (!name) return ($('#r-err').textContent = 'Nama lengkap belum diisi.');
+  if (!emailOk(email)) return ($('#r-err').textContent = 'Masukkan email yang valid, contoh: nama@email.com');
+  $('#r-err').textContent = '';
+  kirimKode({name, email});
+});
+
+$('#btn-verify').addEventListener('click', () => {
+  if ($('#v-code').value.trim() !== kode) return ($('#v-err').textContent = 'Kode salah. Periksa lagi atau kirim ulang kode.');
+  user = pending;
   go('home');
 });
-$('#btn-register').addEventListener('click', () => {
-  const name = $('#r-name').value.trim(), email = $('#r-email').value.trim(), pass = $('#r-pass').value;
-  const err = $('#r-err');
-  if (!name) return (err.textContent = 'Nama lengkap belum diisi.');
-  if (!/^\S+@\S+\.\S+$/.test(email)) return (err.textContent = 'Masukkan email yang valid, contoh: nama@email.com');
-  if (pass.length < 8) return (err.textContent = 'Kata sandi minimal 8 karakter.');
-  err.textContent = '';
-  user = {name, email};
-  $('#l-email').value = email;
-  go('login'); toast('Akun dibuat. Silakan masuk.');
-});
-$('#btn-logout').addEventListener('click', () => { $('#l-pass').value = ''; go('login'); });
+$('#btn-resend').addEventListener('click', () => kirimKode(pending));
+$('#btn-logout').addEventListener('click', () => go('login'));
 
 /* ---------- Form pengaduan ---------- */
 function resetForm(){
@@ -162,12 +177,4 @@ $('#btn-send').addEventListener('click', () => {
   data.unshift({id: Date.now(), title, cat, loc: loc.split(',').pop().trim(), addr: loc, date, st: 'Menunggu',
     desc: $('#f-desc').value.trim(), times: [date.split(' ').slice(0, 2).join(' ') + ', ' + clock], img: photoURL});
   save(); filter = 'Semua';
-  go('list'); toast('Pengaduan terkirim');
-});
-
-/* ---------- Reset data contoh ---------- */
-$('#btn-reset').addEventListener('click', () => {
-  data = JSON.parse(JSON.stringify(SEED)); save(); renderProfile(); toast('Data contoh dikembalikan');
-});
-
-go('splash');
+  go('list');
