@@ -164,3 +164,6 @@ h3{font-size:16px;font-weight:600}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Kotak kode simulasi */
+.sim{background:var(--wn-bg);color:var(--wn);border-radius:12px;padding:10px 12px;font-size:12px}

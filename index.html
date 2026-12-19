@@ -52,11 +52,13 @@
       <label class="field"><span>Email</span>
         <div class="input"><svg class="i"><use href="#i-mail"/></svg><input id="l-email" type="email" placeholder="nama@email.com" autocomplete="email"></div>
       </label>
-      <label class="field"><span>Kata Sandi</span>
-        <div class="input"><svg class="i"><use href="#i-lock"/></svg><input id="l-pass" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password"></div>
-      </label>
+
+      
+
       <p class="error" id="l-err" role="alert"></p>
-      <button class="link right" data-toast="Fitur lupa kata sandi belum tersedia di prototype">Lupa kata sandi?</button>
+      
+      <button class="btn" id="btn-login">Kirim Kode Verifikasi</button>
+     
       <button class="btn" id="btn-login">Masuk</button>
       <p class="center muted">Belum punya akun? <button class="link" data-go="register">Daftar</button></p>
     </div>
@@ -74,15 +76,29 @@
       <label class="field"><span>Email</span>
         <div class="input"><svg class="i"><use href="#i-mail"/></svg><input id="r-email" type="email" placeholder="nama@email.com" autocomplete="email"></div>
       </label>
-      <label class="field"><span>Kata Sandi</span>
-        <div class="input"><svg class="i"><use href="#i-lock"/></svg><input id="r-pass" type="password" placeholder="Minimal 8 karakter" autocomplete="new-password"></div>
-      </label>
+      <button class="btn" id="btn-register">Daftar dan Kirim Kode</button>
       <p class="error" id="r-err" role="alert"></p>
       <button class="btn" id="btn-register">Daftar</button>
       <p class="center muted">Sudah punya akun? <button class="link" data-go="login">Masuk</button></p>
     </div>
   </section>
 
+    <!-- Verifikasi kode -->
+  <section class="screen" id="s-verify">
+    <div class="body pad">
+      <button class="icon-btn" data-go="login" aria-label="Kembali"><svg class="i lg"><use href="#i-back"/></svg></button>
+      <h2>Masukkan kode verifikasi</h2>
+      <p class="muted">Kami mengirim kode 6 digit ke <b id="v-mail"></b>.</p>
+      <p class="sim" id="v-sim"></p>
+      <label class="field"><span>Kode Verifikasi</span>
+        <div class="input"><svg class="i"><use href="#i-lock"/></svg><input id="v-code" inputmode="numeric" maxlength="6" placeholder="6 digit kode" autocomplete="one-time-code"></div>
+      </label>
+      <p class="error" id="v-err" role="alert"></p>
+      <button class="btn" id="btn-verify">Verifikasi</button>
+      <p class="center muted">Belum menerima kode? <button class="link" id="btn-resend">Kirim ulang</button></p>
+    </div>
+  </section>
+  
   <!-- 04 Beranda -->
   <section class="screen" id="s-home">
     <header class="top">
