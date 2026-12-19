@@ -177,4 +177,12 @@ $('#btn-send').addEventListener('click', () => {
   data.unshift({id: Date.now(), title, cat, loc: loc.split(',').pop().trim(), addr: loc, date, st: 'Menunggu',
     desc: $('#f-desc').value.trim(), times: [date.split(' ').slice(0, 2).join(' ') + ', ' + clock], img: photoURL});
   save(); filter = 'Semua';
-  go('list');
+  go('list'); toast('Pengaduan terkirim');
+});
+
+/* ---------- Reset data contoh ---------- */
+$('#btn-reset').addEventListener('click', () => {
+  data = JSON.parse(JSON.stringify(SEED)); save(); renderProfile(); toast('Data contoh dikembalikan');
+});
+
+go('splash');
