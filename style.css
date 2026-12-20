@@ -167,3 +167,20 @@ h3{font-size:16px;font-weight:600}
 
 /* Kotak kode simulasi */
 .sim{background:var(--wn-bg);color:var(--wn);border-radius:12px;padding:10px 12px;font-size:12px}
+
+/* ===== Layar lebar (laptop / PC) ===== */
+@media (min-width:900px){
+  .stage{padding:0}
+  .phone{width:100%;height:100%;border-radius:0;box-shadow:none}
+  .body{align-items:center}
+  .body>*{width:100%;max-width:720px;flex:none}
+  #s-login .body>*,#s-register .body>*,#s-verify .body>*{max-width:420px}
+  #s-form .body>*{max-width:560px}
+  .top,.bar,.chips{padding-left:max(20px,calc((100% - 720px)/2));padding-right:max(20px,calc((100% - 720px)/2))}
+  .list{display:grid;grid-template-columns:repeat(2,1fr)}
+  .list .empty{grid-column:1/-1}
+  .photo{height:220px}
+  .splash .btn{max-width:360px}
+  .bnav{justify-content:center}
+  .bnav button{flex:0 1 200px}
+}
